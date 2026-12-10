@@ -672,3 +672,275 @@ output {
     font-weight: 700;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .4)
 }
+
+/* ---- motion and polish ---- */
+body {
+    position: relative
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(600px circle at 15% 10%, rgba(139, 147, 255, .14), transparent 60%), radial-gradient(520px circle at 85% 80%, rgba(68, 224, 160, .10), transparent 60%);
+    animation: drift 18s ease-in-out infinite alternate
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(3%, 2%, 0) scale(1.06)
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.85);
+        opacity: 0
+    }
+}
+
+@keyframes slide {
+    from {
+        transform: translateY(24px);
+        opacity: 0
+    }
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-6px)
+    }
+
+    75% {
+        transform: translateX(6px)
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-6px)
+    }
+}
+
+@keyframes glow {
+    50% {
+        box-shadow: 0 0 16px rgba(68, 224, 160, .4)
+    }
+}
+
+.tab.on {
+    animation: rise .35s ease both
+}
+
+#lesson>* {
+    animation: rise .45s ease both
+}
+
+#lesson>:nth-child(2) {
+    animation-delay: .05s
+}
+
+#lesson>:nth-child(3) {
+    animation-delay: .1s
+}
+
+#lesson>:nth-child(4) {
+    animation-delay: .15s
+}
+
+#lesson>:nth-child(5) {
+    animation-delay: .2s
+}
+
+#lesson>:nth-child(6) {
+    animation-delay: .25s
+}
+
+#tree.intro details {
+    animation: rise .5s ease both;
+    animation-delay: calc(var(--i) * 70ms)
+}
+
+details {
+    transition: border-color .2s, transform .2s
+}
+
+details:hover {
+    border-color: #41497a;
+    transform: translateX(2px)
+}
+
+button {
+    transition: transform .12s, border-color .2s, background .2s, box-shadow .2s, color .2s
+}
+
+button:active:not(:disabled) {
+    transform: scale(.96)
+}
+
+button.primary:hover {
+    box-shadow: 0 0 0 4px rgba(139, 147, 255, .28)
+}
+
+nav {
+    position: relative
+}
+
+nav button.on {
+    border-bottom-color: transparent
+}
+
+#ind {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--acc);
+    box-shadow: 0 0 12px var(--acc);
+    transition: transform .35s cubic-bezier(.4, 0, .2, 1), width .35s
+}
+
+.logo img {
+    transition: transform .5s cubic-bezier(.3, 1.5, .5, 1)
+}
+
+.logo:hover img {
+    transform: rotate(-10deg) scale(1.1)
+}
+
+.hero {
+    animation: float 4s ease-in-out infinite
+}
+
+.hstat {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.pill {
+    margin-left: 0
+}
+
+.pill.lv {
+    color: var(--acc)
+}
+
+.pill.hot {
+    animation: glow 2.6s ease-in-out infinite
+}
+
+.win {
+    animation: pop .5s cubic-bezier(.2, 1.4, .4, 1)
+}
+
+.toast {
+    animation: slide .4s ease
+}
+
+.badge {
+    transition: transform .2s, border-color .2s
+}
+
+.badge.on:hover {
+    transform: translateY(-3px) rotate(-1deg)
+}
+
+.badge.on {
+    animation: pop .5s ease both
+}
+
+.stat {
+    transition: transform .2s, border-color .2s
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    border-color: var(--acc)
+}
+
+.deep {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc2);
+    border-radius: 10px;
+    background: rgba(68, 224, 160, .06)
+}
+
+.deep[hidden] {
+    display: none
+}
+
+.deep b {
+    color: var(--acc2)
+}
+
+.deep p {
+    margin: 6px 0 0;
+    color: #c3c8e4;
+    max-width: 72ch
+}
+
+.q {
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px 16px 14px;
+    margin: 14px 0
+}
+
+.q .task {
+    margin: 12px 0 6px
+}
+
+.opt.right {
+    border-color: var(--acc2);
+    background: rgba(68, 224, 160, .14);
+    color: var(--acc2)
+}
+
+.opt.wrong {
+    border-color: var(--bad);
+    color: var(--bad)
+}
+
+.opt.shake {
+    animation: shake .35s
+}
+
+.opt:disabled:not(.right) {
+    opacity: .5
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30
+}
+
+.prow s,
+summary s {
+    transition: width .6s cubic-bezier(.4, 0, .2, 1)
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before {
+        animation: none !important;
+        transition: none !important
+    }
+}
