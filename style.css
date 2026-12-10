@@ -516,3 +516,159 @@ output {
         transition: none !important
     }
 }
+
+.logo img {
+    display: block;
+    border-radius: 8px
+}
+
+.pill {
+    margin-left: auto;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surf);
+    color: var(--acc2);
+    font-size: .85rem;
+    font-weight: 600
+}
+
+.hero {
+    display: block;
+    border-radius: 16px;
+    margin-bottom: 8px
+}
+
+.hintbox {
+    margin: 8px 0 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--acc);
+    background: var(--raise);
+    border-radius: 0 8px 8px 0;
+    color: #c3c8e4
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px
+}
+
+.stat {
+    background: var(--surf);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    display: grid;
+    gap: 2px
+}
+
+.stat b {
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--acc2)
+}
+
+.stat span {
+    color: var(--mute)
+}
+
+.days {
+    display: flex;
+    gap: 6px
+}
+
+.day {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--raise);
+    border: 1px solid var(--line)
+}
+
+.day.on {
+    background: var(--acc2);
+    border-color: var(--acc2)
+}
+
+.bgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px
+}
+
+.badge {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--surf);
+    display: grid;
+    gap: 4px
+}
+
+.badge span {
+    color: var(--mute);
+    font-size: .88rem
+}
+
+.badge.on {
+    border-color: var(--acc)
+}
+
+.badge.on b {
+    color: var(--acc)
+}
+
+.badge.off {
+    opacity: .45
+}
+
+.prow {
+    display: grid;
+    grid-template-columns: 10px 150px 1fr 56px;
+    gap: 12px;
+    align-items: center;
+    margin: 10px 0
+}
+
+.prow i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%
+}
+
+.prow u {
+    display: block;
+    height: 8px;
+    border-radius: 8px;
+    background: var(--raise);
+    overflow: hidden;
+    text-decoration: none
+}
+
+.prow s {
+    display: block;
+    height: 100%;
+    background: var(--acc2)
+}
+
+.prow em {
+    font-style: normal;
+    color: var(--mute);
+    text-align: right;
+    font-size: .85rem
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--acc);
+    color: #0d0f17;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4)
+}

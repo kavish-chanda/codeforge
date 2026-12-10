@@ -5,19 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CodeForge</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
-        <div class="logo"><span>{ }</span>CodeForge</div>
+        <div class="logo"><img src="logo.svg" alt="" width="34" height="34">CodeForge</div>
         <nav id="tabs">
             <button data-tab="learn" class="on">Learn</button>
             <button data-tab="play">Playground</button>
             <button data-tab="snip">Snippets</button>
             <button data-tab="rx">Regex</button>
             <button data-tab="tools">Tools</button>
+            <button data-tab="progress">Progress</button>
         </nav>
+        <div id="hstreak" class="pill"></div>
     </header>
     <main>
         <section id="learn" class="tab on">
@@ -28,6 +31,7 @@
                 <div id="tree"></div>
             </aside>
             <article id="lesson">
+                <img src="logo.svg" alt="CodeForge logo" class="hero" width="72" height="72">
                 <h2>Learn by writing code</h2>
                 <p class="lead">Pick a lesson on the left. JavaScript, Python, SQL, Lua, and HTML/CSS lessons have a
                     real editor that checks your code. The other tracks teach with an example and a quiz.</p>
@@ -94,6 +98,15 @@
                     <h3>Color</h3><input type="color" id="cin" value="#8b93ff"><output id="cout"></output>
                 </div>
             </div>
+        </section>
+        <section id="progress" class="tab">
+            <div id="pstats" class="stats"></div>
+            <h3>Last 14 days</h3>
+            <div id="pdays" class="days"></div>
+            <h3>Badges</h3>
+            <div id="badges" class="bgrid"></div>
+            <h3>Tracks</h3>
+            <div id="pbars"></div>
         </section>
     </main>
     <script src="script.js"></script>

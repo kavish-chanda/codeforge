@@ -125,6 +125,119 @@ TRACKS.push(
         }]
     }
 );
+const T = n => TRACKS.find(t => t.name === n);
+T('JavaScript').paths.push({
+    name: 'Intermediate', lessons: [
+        JS('js6', 'Filter an array', 'Array methods like filter keep only the items that pass a test.', '[1,2,3].filter(x => x > 1) // [2, 3]', 'evens', 'function evens(arr) {\n  \n}', [[[[1, 2, 3, 4]], [2, 4]], [[[]], []], [[[5, 7]], []]]),
+        JS('js7', 'Find the longest', 'Loop through items and remember the best one so far.', 'let best = arr[0];\nfor (const w of arr) if (w.length > best.length) best = w;', 'longest', 'function longest(words) {\n  \n}', [[[['hi', 'hello', 'hey']], 'hello'], [[['a']], 'a'], [[['cat', 'dog', 'bird']], 'bird']]),
+        JS('js8', 'Recursion', 'A recursive function calls itself on a smaller problem. It needs a base case to stop.', 'function countdown(n) {\n  if (n === 0) return;\n  countdown(n - 1);\n}', 'factorial', 'function factorial(n) {\n  \n}', [[[0], 1], [[1], 1], [[5], 120]]),
+        JS('js9', 'Palindromes', 'A palindrome reads the same backwards. Lowercase the text first so case does not matter.', 's.toLowerCase()', 'isPalindrome', 'function isPalindrome(s) {\n  \n}', [[['Racecar'], true], [['hello'], false], [['A'], true]]),
+        JS('js10', 'Remove duplicates', 'A Set stores each value once. Spread it back into an array with [...set].', '[...new Set([1, 1, 2])] // [1, 2]', 'unique', 'function unique(arr) {\n  \n}', [[[[1, 2, 2, 3, 1]], [1, 2, 3]], [[[]], []], [[['a', 'a']], ['a']]])]
+});
+T('Python').paths.push({
+    name: 'More practice', lessons: [
+        PY('py6', 'Recursion', 'A function can call itself. Always give it a base case.', 'def countdown(n):\n    if n == 0:\n        return\n    countdown(n - 1)', 'factorial', 'def factorial(n):\n    pass', [[[0], 1], [[1], 1], [[5], 120]]),
+        PY('py7', 'List comprehensions', 'A comprehension builds a new list in one line.', '[x * 2 for x in nums if x > 0]', 'evens', 'def evens(nums):\n    pass', [[[[1, 2, 3, 4]], [2, 4]], [[[]], []], [[[5, 7]], []]]),
+        PY('py8', 'Palindromes', 'Lowercase the string, then compare it to its reverse.', 's.lower() == s.lower()[::-1]', 'is_palindrome', 'def is_palindrome(s):\n    pass', [[['Racecar'], true], [['hello'], false], [['A'], true]]),
+        PY('py9', 'Count words', 'split() breaks a string into a list of words, and len() counts them.', 'len("a b c".split())', 'word_count', 'def word_count(s):\n    pass', [[['a b c'], 3], [['hello'], 1], [[''], 0]])]
+});
+T('SQL').paths.push({
+    name: 'Aggregates and grouping', lessons: [
+        { id: 'sq4', title: 'COUNT', sql: true, text: 'Aggregate functions summarize many rows into one value. COUNT(*) counts rows.', ex: 'SELECT COUNT(*) FROM players;', task: 'Select the number of players.', setup: SETUP, start: '', expect: [[3]] },
+        { id: 'sq5', title: 'SUM', sql: true, text: 'SUM adds up a numeric column. AVG, MIN, and MAX work the same way.', ex: 'SELECT SUM(score) FROM players;', task: 'Select the total score of all players.', setup: SETUP, start: '', expect: [[200]] },
+        { id: 'sq6', title: 'GROUP BY', sql: true, text: 'GROUP BY splits rows into groups so an aggregate runs once per group.', ex: 'SELECT team_id, COUNT(*)\nFROM players\nGROUP BY team_id;', task: 'Select each team name and the total score of its players, ordered by team name. Join players and teams.', setup: SETUP, start: '', expect: [['Blue', 40], ['Red', 160]] },
+        { id: 'sq7', title: 'LIMIT', sql: true, text: 'LIMIT caps how many rows come back. Combine it with ORDER BY to find a top result.', ex: 'SELECT name FROM players\nORDER BY score DESC\nLIMIT 1;', task: 'Select the name of the player with the highest score.', setup: SETUP, start: '', expect: [['Cy']] }]
+});
+T('Roblox Luau').paths.push({
+    name: 'More Luau (runs here)', lessons: [
+        { id: 'lx4', title: 'Conditionals', lua: true, text: 'Use if, elseif, and else. The % operator gives a remainder.', ex: 'if n % 2 == 0 then\n  print("even")\nend', task: 'Finish parity so it returns "odd" or "even".', start: 'local function parity(n)\n  \nend\n\nprint(parity(7))\nprint(parity(10))', expect: 'odd\neven' },
+        { id: 'lx5', title: 'Strings', lua: true, text: 'The string library has helpers like upper, lower, and len.', ex: 'print(string.upper("hi")) --> HI\nprint(#"hello") --> 5', task: 'Print the word hello in uppercase.', start: 'local s = "hello"\n', expect: 'HELLO' },
+        { id: 'lx6', title: 'Sum with a loop', lua: true, text: 'ipairs goes through a table in order, giving you the index and the value.', ex: 'for i, v in ipairs(t) do\n  print(v)\nend', task: 'Print the sum of the numbers in the table.', start: 'local nums = {1, 2, 3, 4}\n-- print the total\n', expect: '10' }]
+});
+T('HTML and CSS').paths.push({
+    name: 'More web', lessons: [
+        { id: 'hc4', title: 'Lists', web: true, text: 'ul makes a bulleted list. Each item goes in an li tag.', ex: '<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>', task: 'Make a list with exactly three items.', start: '<!-- add your list -->\n', checks: [['There is a ul list', d => !!d.querySelector('ul')], ['It has three items', d => d.querySelectorAll('ul li').length === 3]] },
+        { id: 'hc5', title: 'Padding and borders', web: true, text: 'Padding adds space inside an element. Border draws a line around it.', ex: '.box {\n  padding: 20px;\n  border: 2px solid black;\n}', task: 'Give .box 20px of padding and a 2px solid border.', start: '<style>\n  .box {\n    \n  }\n</style>\n<div class="box">Hello</div>', checks: [['Padding is 20px', (d, w) => w.getComputedStyle(d.querySelector('.box')).paddingTop === '20px'], ['Border is 2px', (d, w) => w.getComputedStyle(d.querySelector('.box')).borderTopWidth === '2px']] },
+        { id: 'hc6', title: 'Forms', web: true, text: 'The input tag collects data. Its type attribute picks the kind, and placeholder shows a hint.', ex: '<input type="email" placeholder="you@example.com">', task: 'Add an email input with a placeholder, and a button that says Join.', start: '<!-- add your form -->\n', checks: [['Has an email input', d => !!d.querySelector('input[type=email]')], ['Input has a placeholder', d => !!d.querySelector('input[type=email]')?.getAttribute('placeholder')], ['Has a Join button', d => [...d.querySelectorAll('button')].some(b => b.textContent.trim() === 'Join')]] }]
+});
+T('C#').paths.push({
+    name: 'Collections and loops', lessons: QS('cm', [
+        ['Lists', 'List<T> is a resizable collection. Arrays have a fixed size.', 'var names = new List<string>();\nnames.Add("Ava");', 'Which type is a resizable collection in C#?', ['int[]', 'List<T>', 'string'], 1],
+        ['foreach', 'foreach goes through every item in a collection without needing an index.', 'foreach (var n in names)\n{\n    Console.WriteLine(n);\n}', 'Which loop visits every item in a collection?', ['foreach', 'repeat', 'loopall'], 0],
+        ['Properties', 'A property wraps a field with get and set, so you control access to it.', 'public int Score { get; set; }', 'What does get do in a property?', ['Reads the value', 'Deletes the value', 'Creates the class'], 0]])
+});
+T('C#').paths.push({
+    name: 'Unity input and physics', lessons: QS('cn', [
+        ['Reading input', 'Input.GetKeyDown is true only on the frame a key is first pressed.', 'if (Input.GetKeyDown(KeyCode.Space))\n{\n    Jump();\n}', 'Which checks that Space was pressed this frame?', ['Input.GetKeyDown(KeyCode.Space)', 'Input.Space()', 'KeyCode.IsPressed'], 0],
+        ['Rigidbody', 'A Rigidbody lets physics move an object. Use it instead of editing the position directly.', 'rb.AddForce(Vector3.up * 5f);', 'Which component lets physics move an object?', ['Collider only', 'Rigidbody', 'Transform'], 1],
+        ['Prefabs', 'A prefab is a saved object template. Instantiate makes copies of it at runtime.', 'Instantiate(bulletPrefab, pos, rot);', 'Which method spawns a copy of a prefab?', ['Spawn', 'Instantiate', 'Clone'], 1]])
+});
+T('Roblox Luau').paths.push({
+    name: 'More Roblox scripting', lessons: QS('lq', [
+        ['Players', 'Players:GetPlayers() returns everyone in the server. PlayerAdded fires when someone joins.', 'game.Players.PlayerAdded:Connect(function(player)\n    print(player.Name)\nend)', 'Which event fires when a player joins?', ['PlayerAdded', 'PlayerJoined', 'OnJoin'], 0],
+        ['task.wait', 'task.wait pauses a script. It is the modern replacement for wait.', 'task.wait(2) -- pause 2 seconds', 'Which is the modern way to pause a script?', ['sleep(2)', 'task.wait(2)', 'pause(2)'], 1],
+        ['RemoteEvents', 'RemoteEvents send messages between the server and clients. Never trust data the client sends.', 'remote:FireServer(data)\nremote.OnServerEvent:Connect(function(plr, data) end)', 'Which method sends a message from client to server?', ['FireClient', 'FireServer', 'Send'], 1]])
+});
+T('Java').paths.push({
+    name: 'More Java', lessons: QS('jb', [
+        ['ArrayList', 'ArrayList is a resizable list. Use add to append.', 'ArrayList<String> names = new ArrayList<>();\nnames.add("Ava");', 'Which type is a resizable list in Java?', ['int[]', 'ArrayList', 'Array'], 1],
+        ['Comparing strings', 'Use equals to compare string contents. The == operator compares references.', 'if (a.equals(b)) { }', 'Which compares string contents?', ['a == b', 'a.equals(b)', 'a.same(b)'], 1],
+        ['Inheritance', 'extends makes a class inherit fields and methods from another class.', 'class Dog extends Animal { }', 'Which keyword inherits from a class?', ['extends', 'implements', 'inherits'], 0]])
+});
+T('Go').paths.push({
+    name: 'More Go', lessons: QS('gb', [
+        ['Slices', 'Slices are Go\'s flexible lists. append adds items and returns the new slice.', 'nums := []int{1, 2}\nnums = append(nums, 3)', 'Which function adds to a slice?', ['append', 'push', 'add'], 0],
+        ['Errors', 'Go returns errors as values. Check them right after the call.', 'if err != nil {\n    return err\n}', 'How does Go usually report errors?', ['Exceptions', 'Returned error values', 'Global flags'], 1],
+        ['Structs', 'A struct groups related fields into one type.', 'type Player struct {\n    Name  string\n    Score int\n}', 'Which keyword defines a new struct type?', ['class', 'struct', 'object'], 1]])
+});
+T('Rust').paths.push({
+    name: 'More Rust', lessons: QS('rb', [
+        ['Borrowing', 'Use & to borrow a value without taking ownership of it.', 'fn len(s: &String) -> usize {\n    s.len()\n}', 'Which symbol borrows a value?', ['&', '*', '#'], 0],
+        ['match', 'match compares a value against patterns and the compiler checks you covered every case.', 'match x {\n    1 => println!("one"),\n    _ => println!("other"),\n}', 'What does _ mean in a match?', ['Matches anything else', 'Matches nothing', 'Ends the program'], 0],
+        ['Vectors', 'Vec is a growable list. The vec! macro makes one.', 'let mut v = vec![1, 2];\nv.push(3);', 'Which method adds an item to a Vec?', ['push', 'append_item', 'add'], 0]])
+});
+T('C++').paths.push({
+    name: 'More C++', lessons: QS('cq', [
+        ['References', 'A reference is another name for an existing variable. It avoids copying.', 'void bump(int& x) {\n    x++;\n}', 'What does int& mean in a parameter?', ['A reference to an int', 'A pointer to a pointer', 'A copy of an int'], 0],
+        ['const', 'const marks a value that must not change. The compiler enforces it.', 'const int MAX = 10;', 'What does const do?', ['Makes a value unchangeable', 'Makes a value global', 'Frees memory'], 0],
+        ['Classes', 'A class bundles data and functions. Members are private unless you say public.', 'class Player {\npublic:\n    int score;\n};', 'What are class members by default?', ['public', 'private', 'static'], 1]])
+});
+T('C#').paths.push({
+    name: 'Classes in depth', lessons: QS('co', [
+        ['Constructors', 'A constructor runs when an object is created and sets it up.', 'class Player {\n    public string Name;\n    public Player(string name) { Name = name; }\n}', 'What is a constructor?', ['A method that runs when an object is created', 'A kind of loop', 'A variable type'], 0],
+        ['Inheritance', 'A class can inherit from another using a colon.', 'class Dog : Animal { }', 'Which symbol makes a class inherit in C#?', [':', 'extends', '->'], 0],
+        ['null and ?.', 'null means there is no object. The ?. operator skips the call if the object is null.', 'player?.TakeDamage(5);', 'What does ?. do?', ['Skips the call if the object is null', 'Always throws an error', 'Converts to a string'], 0]])
+});
+T('Java').paths.push({
+    name: 'Going further', lessons: QS('jc', [
+        ['Return types', 'Every method declares what it returns. void means nothing.', 'static int square(int n) {\n    return n * n;\n}', 'What does the method above return?', ['An int', 'Nothing', 'A String'], 0],
+        ['for loops', 'A for loop has a start, a condition, and a step.', 'for (int i = 0; i < 3; i++) {\n    System.out.println(i);\n}', 'How many times does that loop run?', ['2', '3', '4'], 1],
+        ['Exceptions', 'try runs risky code. catch handles the error if it fails.', 'try {\n    int x = 10 / 0;\n} catch (ArithmeticException e) { }', 'Which block handles an error?', ['catch', 'handle', 'rescue'], 0]])
+});
+T('Go').paths.push({
+    name: 'Going further', lessons: QS('gc', [
+        ['Loops', 'Go has only one loop keyword: for.', 'for i := 0; i < 3; i++ {\n    fmt.Println(i)\n}', 'Which keyword makes loops in Go?', ['while', 'for', 'loop'], 1],
+        ['Maps', 'A map stores key and value pairs.', 'ages := map[string]int{"Ava": 12}\nages["Ben"] = 13', 'Which is the type of a map from string to int?', ['map[string]int', 'dict<string,int>', '[string]int'], 0],
+        ['Packages', 'Every Go file starts with a package. The fmt package prints text.', 'package main\nimport "fmt"', 'Which package prints text?', ['io', 'fmt', 'print'], 1]])
+});
+T('Rust').paths.push({
+    name: 'Going further', lessons: QS('rc', [
+        ['Number types', 'Rust is statically typed. Numbers include i32, u32, and f64.', 'let age: u32 = 12;\nlet pi: f64 = 3.14;', 'Which type is a 64-bit decimal number?', ['i32', 'f64', 'u8'], 1],
+        ['impl blocks', 'A struct groups fields. impl adds methods to it.', 'struct Player { score: u32 }\nimpl Player {\n    fn new() -> Self { Player { score: 0 } }\n}', 'Which keyword adds methods to a struct?', ['impl', 'method', 'add'], 0],
+        ['Result', 'Result is either Ok(value) or Err(error). The ? operator passes errors to the caller.', 'fn read() -> Result<String, std::io::Error> {\n    // ...\n}', 'What does a Result hold when something fails?', ['Err', 'None', 'Null'], 0]])
+});
+T('C++').paths.push({
+    name: 'Going further', lessons: QS('cr', [
+        ['Loops', 'C++ has for, while, and do while loops.', 'for (int i = 0; i < 3; i++) {\n    std::cout << i;\n}', 'Which is a valid C++ for loop?', ['for (int i = 0; i < 3; i++)', 'for i in 0..3', 'foreach i in 3'], 0],
+        ['Strings', 'std::string is the standard text type, and += joins text onto it.', 'std::string a = "Hi";\na += " there";', 'Which header gives you std::string?', ['<string>', '<text>', '<chars>'], 0],
+        ['new and delete', 'new allocates memory on the heap. You must delete it when done, or it leaks.', 'int* p = new int(5);\ndelete p;', 'What does delete do?', ['Frees heap memory', 'Deletes a file', 'Removes a variable name'], 0]])
+});
+T('Roblox Luau').paths.push({
+    name: 'Going further', lessons: QS('ld', [
+        ['Instances', 'Instance.new creates objects in code. Set Parent last so it appears in the game.', 'local part = Instance.new("Part")\npart.Parent = workspace', 'Which creates a new Part in code?', ['Instance.new("Part")', 'Part.create()', 'new Part()'], 0],
+        ['TweenService', 'TweenService animates properties like position smoothly over time.', 'TweenService:Create(part, TweenInfo.new(1), {Position = goal}):Play()', 'Which service animates properties smoothly?', ['TweenService', 'RunService', 'Lighting'], 0],
+        ['DataStores', 'DataStoreService saves player data between sessions. It only works on the server.', 'local store = DataStoreService:GetDataStore("Coins")', 'Where can DataStores be used?', ['Server scripts only', 'Client scripts only', 'Anywhere'], 0]])
+});
 const openT = new Set([TRACKS[0].name]);
 let pyP;
 async function pyFn(code, fn) {
@@ -135,6 +248,42 @@ async function pyFn(code, fn) {
 let done = load('done', {});
 const COLORS = { JavaScript: '#f7c948', Python: '#5aa9ff', 'C#': '#b07cff', Java: '#ff8b5e', 'Roblox Luau': '#4de0ff', Go: '#4fd6c7', Rust: '#ff7a7a', 'C++': '#7c9bff', 'HTML and CSS': '#ff6fb1', SQL: '#7be07b' };
 const ALL = () => TRACKS.flatMap(t => t.paths.flatMap(p => p.lessons.map(l => ({ l, t, p }))));
+const HINTS = {
+    js1: 'Multiply n by 2 and return it.', js2: 'n % 2 gives the remainder. Even numbers leave 0.', js3: 'split("") makes an array, reverse() flips it, join("") glues it back.', js4: 'Start a total at 0 and add each item in a loop.', js5: 'Check n % 15 first, then 3, then 5. Use String(n) for the fallback.', js6: 'arr.filter(x => x % 2 === 0)', js7: 'Start with the first word and replace it whenever you see a longer one.', js8: 'If n is 0 or 1, return 1. Otherwise return n times factorial(n - 1).', js9: 'Lowercase the string, reverse it, and compare it with the original.', js10: 'new Set(arr) removes duplicates. Spread it into an array with [...].',
+    py1: 'return n * 2', py2: 'n % 2 == 0 is already True or False, so return it.', py3: 'Slicing can reverse a string: s[::-1]', py4: 'Use a variable called result, add each number in a for loop, then return result.', py5: 'Check n % 15 first, then 3, then 5. Use str(n) for the fallback.', py6: 'If n is 0 or 1, return 1. Otherwise return n * factorial(n - 1).', py7: '[x for x in nums if x % 2 == 0]', py8: 'Compare s.lower() with s.lower()[::-1].', py9: 'len(s.split()) works, even for an empty string.',
+    sq1: 'SELECT, then the column name, then FROM players.', sq2: 'Add WHERE score > 50 and ORDER BY score DESC.', sq3: 'JOIN teams t ON p.team_id = t.id, then ORDER BY p.name.', sq4: 'Use COUNT(*).', sq5: 'Use SUM(score).', sq6: 'JOIN the tables, select t.name and SUM(p.score), then GROUP BY t.name and ORDER BY t.name.', sq7: 'ORDER BY score DESC LIMIT 1, and select only name.',
+    lx1: 'for i = 1, 3 do print(i) end', lx2: 'Put # in front of the table name inside print.', lx3: 'return n * n', lx4: 'if n % 2 == 0 then return "even" else return "odd" end', lx5: 'string.upper(s) or s:upper()', lx6: 'Make a total starting at 0, add v inside an ipairs loop, then print total.',
+    hc1: 'Use <a href="page.html">Home</a>.', hc2: 'Write .card { color: red; } between the style tags.', hc3: 'Inside .row set display: flex; and justify-content: center;', hc4: 'Use a ul tag with three li tags inside.', hc5: 'padding: 20px; and border: 2px solid black;', hc6: 'Use <input type="email" placeholder="..."> and <button>Join</button>.'
+};
+const today = () => new Date().toLocaleDateString('en-CA');
+const ago = n => new Date(Date.now() - n * 864e5).toLocaleDateString('en-CA');
+let streak = load('streak', { last: '', count: 0, best: 0, days: [] }), earned = load('badges', {});
+const curStreak = () => (streak.last === today() || streak.last === ago(1)) ? streak.count : 0;
+function bump() {
+    const t = today(); if (streak.last === t) return;
+    streak.count = streak.last === ago(1) ? streak.count + 1 : 1; streak.last = t;
+    streak.best = Math.max(streak.best || 0, streak.count); streak.days = [...streak.days.filter(d => d !== t), t].slice(-60); save('streak', streak);
+}
+const BADGES = [['first', 'First spark', 'Complete your first lesson', s => s.n >= 1], ['ten', 'Getting warm', 'Complete 10 lessons', s => s.n >= 10], ['fifty', 'Half a hundred', 'Complete 50 lessons', s => s.n >= 50], ['s3', 'On a roll', 'Reach a 3-day streak', s => s.best >= 3], ['s7', 'Week of code', 'Reach a 7-day streak', s => s.best >= 7], ['code', 'Test passer', 'Pass 10 coding exercises', s => s.code >= 10], ['poly', 'Polyglot', 'Complete lessons in 5 different tracks', s => s.tracks >= 5], ['full', 'Track finisher', 'Complete every lesson in one track', s => s.full >= 1]];
+function stats() {
+    const per = TRACKS.map(t => t.paths.flatMap(p => p.lessons)), all = per.flat(), isCode = l => l.tests || l.web || l.sql || l.lua;
+    return { n: all.filter(l => done[l.id]).length, tracks: per.filter(a => a.some(l => done[l.id])).length, full: per.filter(a => a.every(l => done[l.id])).length, code: all.filter(l => done[l.id] && isCode(l)).length, best: streak.best || 0 };
+}
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3500) }
+function checkBadges() { const s = stats(); BADGES.forEach(([id, name, , f]) => { if (!earned[id] && f(s)) { earned[id] = today(); save('badges', earned); toast('Badge earned: ' + name) } }) }
+const updateHeader = () => { $('#hstreak').textContent = curStreak() + '-day streak' };
+function renderProgress() {
+    const s = stats();
+    $('#pstats').innerHTML = [[curStreak(), 'day streak'], [streak.best || 0, 'best streak'], [s.n, 'lessons done'], [Object.keys(earned).length + '/' + BADGES.length, 'badges']].map(([b, l]) => '<div class="stat"><b>' + b + '</b><span>' + l + '</span></div>').join('');
+    let d = ''; for (let i = 13; i >= 0; i--) { const x = ago(i); d += '<i class="day' + (streak.days.includes(x) ? ' on' : '') + '" title="' + x + '"></i>' }
+    $('#pdays').innerHTML = d;
+    $('#badges').innerHTML = BADGES.map(([id, n, ds]) => '<div class="badge ' + (earned[id] ? 'on' : 'off') + '"><b>' + n + '</b><span>' + ds + '</span></div>').join('');
+    $('#pbars').innerHTML = TRACKS.map(t => {
+        const ls = t.paths.flatMap(p => p.lessons), k = ls.filter(l => done[l.id]).length;
+        return '<div class="prow"><i style="background:' + (COLORS[t.name] || '#888') + '"></i><span>' + t.name + '</span><u><s style="width:' + (100 * k / ls.length) + '%"></s></u><em>' + k + '/' + ls.length + '</em></div>'
+    }).join('');
+}
+document.querySelector('[data-tab=progress]').addEventListener('click', renderProgress);
 let cur = null;
 function renderTree() {
     const t = $('#tree'); t.innerHTML = '';
@@ -156,9 +305,9 @@ function renderTree() {
         });
         t.appendChild(det);
     });
-    const all = ALL(); $('#total').textContent = all.filter(x => done[x.l.id]).length + ' of ' + all.length + ' lessons done';
+    updateHeader(); const all = ALL(); $('#total').textContent = all.filter(x => done[x.l.id]).length + ' of ' + all.length + ' lessons done';
 }
-function finish(l) { done[l.id] = true; save('done', done); renderTree() }
+function finish(l) { const first = !done[l.id]; done[l.id] = true; save('done', done); if (first) { bump(); checkBadges() } renderTree(); renderProgress() }
 function openLesson(l) {
     cur = l; const all = ALL(), i = all.findIndex(x => x.l === l), { t, p } = all[i]; openT.add(t.name);
     const a = $('#lesson');
@@ -186,11 +335,12 @@ function quiz(l, act) {
 }
 function editor(l, act) {
     const web = !!l.web;
-    act.innerHTML = '<p class="task"></p><textarea class="code" rows="' + (web ? 10 : 9) + '" spellcheck="false"></textarea><div class="bar"><button class="primary">' + (web ? 'Check my work' : l.fn ? 'Run tests' : 'Run') + '</button><button class="ghost">Reset</button><span class="mute">Ctrl+Enter to run</span></div><div class="box"></div>' + (web ? '<iframe class="prev" sandbox="allow-same-origin" title="Preview"></iframe>' : '');
+    act.innerHTML = '<p class="task"></p><textarea class="code" rows="' + (web ? 10 : 9) + '" spellcheck="false"></textarea><div class="bar"><button class="primary">' + (web ? 'Check my work' : l.fn ? 'Run tests' : 'Run') + '</button><button class="ghost">Reset</button><button class="ghost hint">Hint</button><span class="mute">Ctrl+Enter to run</span></div><p class="hintbox" hidden></p><div class="box"></div>' + (web ? '<iframe class="prev" sandbox="allow-same-origin" title="Preview"></iframe>' : '');
     act.querySelector('.task').textContent = l.task || 'Challenge: write ' + l.fn + '.';
     const ta = act.querySelector('textarea'), out = act.querySelector('.box'), fr = act.querySelector('iframe');
     ta.value = load('code_' + l.id, l.start); if (fr) { fr.srcdoc = ta.value; ta.addEventListener('input', () => fr.srcdoc = ta.value) }
     act.querySelector('.ghost').onclick = () => { ta.value = l.start; save('code_' + l.id, l.start); if (fr) fr.srcdoc = l.start; out.innerHTML = '' };
+    act.querySelector('.hint').onclick = () => { const h = act.querySelector('.hintbox'); h.hidden = false; h.textContent = 'Hint: ' + (HINTS[l.id] || 'Break the task into small steps and reread the example.') };
     act.querySelector('.primary').onclick = async () => {
         save('code_' + l.id, ta.value); out.textContent = (l.py || l.sql || l.lua) ? 'Loading (the first run takes a few seconds)...' : '';
         let r; try { r = l.web ? await runWeb(l, ta.value, fr) : l.sql ? await runSql(l, ta.value) : l.lua ? await runLua(l, ta.value) : await runFn(l, ta.value) }
@@ -301,4 +451,4 @@ function ts() { const v = +$('#tin').value; $('#tout').textContent = $('#tin').v
 $('#tin').oninput = ts; $('#tnow').onclick = () => { $('#tin').value = Math.floor(Date.now() / 1000); ts() };
 function col() { const h = $('#cin').value; $('#cout').textContent = h + '\nrgb(' + [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(', ') + ')' }
 $('#cin').oninput = col; col();
-renderTree();
+renderTree(); renderProgress();
