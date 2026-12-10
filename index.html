@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeForge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo"><span>{ }</span>CodeForge</div>
+        <nav id="tabs">
+            <button data-tab="learn" class="on">Learn</button>
+            <button data-tab="play">Playground</button>
+            <button data-tab="snip">Snippets</button>
+            <button data-tab="rx">Regex</button>
+            <button data-tab="tools">Tools</button>
+        </nav>
+    </header>
+    <main>
+        <section id="learn" class="tab on">
+            <aside>
+                <div class="side-head">
+                    <h3>Tracks</h3><span id="total" class="mute"></span>
+                </div>
+                <div id="tree"></div>
+            </aside>
+            <article id="lesson">
+                <h2>Learn by writing code</h2>
+                <p class="lead">Pick a lesson on the left. JavaScript, Python, SQL, Lua, and HTML/CSS lessons have a
+                    real editor that checks your code. The other tracks teach with an example and a quiz.</p>
+            </article>
+        </section>
+
+        <section id="play" class="tab">
+            <div class="bar"><button id="prun" class="primary">Run</button><button id="psave">Save</button><button
+                    id="pload">Load saved</button><button id="pdl">Download .html</button></div>
+            <div class="trio">
+                <label>HTML<textarea id="ph" class="code" spellcheck="false"><h1>Hello</h1>
+<button id="b">Click me</button></textarea></label>
+                <label>CSS<textarea id="pc" class="code" spellcheck="false">h1{color:tomato}</textarea></label>
+                <label>JS<textarea id="pj" class="code" spellcheck="false">b.onclick=()=>alert('Hi!')</textarea></label>
+            </div>
+            <iframe id="pout" sandbox="allow-scripts allow-modals" title="Preview"></iframe>
+        </section>
+
+        <section id="snip" class="tab">
+            <div class="card">
+                <div class="bar"><input id="sname" placeholder="Title"><input id="slang"
+                        placeholder="Language (C#, Luau, JS...)"></div>
+                <textarea id="scode" class="code" rows="6" spellcheck="false" placeholder="Paste code"></textarea>
+                <div class="bar"><button id="sadd" class="primary">Save snippet</button></div>
+            </div>
+            <input id="ssearch" placeholder="Search snippets">
+            <div id="slist"></div>
+        </section>
+
+        <section id="rx" class="tab">
+            <div class="bar"><input id="rp" placeholder="Pattern, e.g. \b\w{4}\b"><input id="rf" value="g" size="4"
+                    title="Flags"></div>
+            <textarea id="rt" rows="5" placeholder="Test text">The quick brown fox jumps over the lazy dog</textarea>
+            <div id="rout" class="box"></div>
+            <p id="rinfo" class="mute"></p>
+        </section>
+
+        <section id="tools" class="tab">
+            <div class="tgrid">
+                <div class="card">
+                    <h3>JSON formatter</h3><textarea id="jin" rows="4" placeholder='{"a":1}'></textarea>
+                    <div class="bar"><button id="jfmt">Format</button><button id="jmin">Minify</button></div><textarea
+                        id="jout" rows="4" readonly></textarea>
+                </div>
+                <div class="card">
+                    <h3>Base64</h3><textarea id="bin" rows="2"></textarea>
+                    <div class="bar"><button id="benc">Encode</button><button id="bdec">Decode</button></div><textarea
+                        id="bout" rows="2" readonly></textarea>
+                </div>
+                <div class="card">
+                    <h3>Number converter</h3>
+                    <div class="bar"><input id="nin" placeholder="Value"><select id="nbase">
+                            <option value="10">Decimal</option>
+                            <option value="16">Hex</option>
+                            <option value="2">Binary</option>
+                        </select></div><output id="nout"></output>
+                </div>
+                <div class="card">
+                    <h3>Timestamp</h3>
+                    <div class="bar"><input id="tin" placeholder="Unix seconds"><button id="tnow">Now</button></div>
+                    <output id="tout"></output>
+                </div>
+                <div class="card">
+                    <h3>Color</h3><input type="color" id="cin" value="#8b93ff"><output id="cout"></output>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
