@@ -944,3 +944,209 @@ summary s {
         transition: none !important
     }
 }
+
+/* ---- curriculum polish ---- */
+.reqs {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: grid;
+    gap: 4px
+}
+
+.reqs li {
+    color: var(--mute);
+    transition: color .25s
+}
+
+.reqs li::before {
+    content: "\25CB  ";
+    color: var(--mute)
+}
+
+.reqs li.met {
+    color: var(--acc2)
+}
+
+.reqs li.met::before {
+    content: "\2713  ";
+    color: var(--acc2)
+}
+
+.recap {
+    margin: 18px 0 0;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc);
+    border-radius: 10px;
+    background: rgba(139, 147, 255, .07);
+    animation: pop .4s ease
+}
+
+.recap b {
+    color: var(--acc)
+}
+
+.recap ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    color: #c3c8e4
+}
+
+.refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    margin-top: 22px;
+    color: var(--mute);
+    font-size: .9rem
+}
+
+.refs:empty {
+    display: none
+}
+
+.refs a {
+    color: var(--acc)
+}
+
+.chip.lab {
+    background: var(--acc2)
+}
+
+.how {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+.how h3 {
+    margin: 0 0 8px
+}
+
+.how ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 4px;
+    color: #c3c8e4
+}
+
+button.pill {
+    cursor: pointer;
+    color: var(--text)
+}
+
+button.pill:hover {
+    border-color: var(--acc)
+}
+
+html[data-theme=light] {
+    --bg: #f5f6fb;
+    --surf: #ffffff;
+    --raise: #eceef8;
+    --line: #d6d9ec;
+    --text: #1a1d2e;
+    --mute: #5a6183;
+    --acc: #4f5bd8;
+    --acc2: #0b8a5c;
+    --bad: #c92c45;
+    --code: #f3f4fb;
+    color-scheme: light
+}
+
+html[data-theme=light] header {
+    background: rgba(245, 246, 251, .9)
+}
+
+html[data-theme=light] button.primary,
+html[data-theme=light] .toast,
+html[data-theme=light] mark {
+    color: #fff
+}
+
+html[data-theme=light] .lead,
+html[data-theme=light] .deep p,
+html[data-theme=light] .hintbox,
+html[data-theme=light] .recap ul,
+html[data-theme=light] .how ol {
+    color: #3a4063
+}
+
+html[data-theme=light] .chip {
+    color: #10131f
+}
+
+html[data-theme=light] body::before {
+    opacity: .5
+}
+
+/* ---- review cards ---- */
+#review .rhome,
+#review .rcard {
+    max-width: 720px;
+    margin: 0 auto
+}
+
+.rhome h2 {
+    margin: 6px 0 8px;
+    font-size: 1.7rem
+}
+
+.rhome .stats {
+    margin: 18px 0
+}
+
+.rprog {
+    max-width: 720px;
+    margin: 0 auto 14px;
+    display: grid;
+    gap: 6px
+}
+
+.rprog u {
+    display: block;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--raise);
+    overflow: hidden;
+    text-decoration: none
+}
+
+.rprog s {
+    display: block;
+    height: 100%;
+    background: var(--acc2);
+    transition: width .4s
+}
+
+.rcard {
+    background: var(--surf);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 28px;
+    animation: pop .35s ease
+}
+
+.rcard .task {
+    font-size: 1.1rem;
+    margin: 18px 0 10px
+}
+
+.recapl {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: #c3c8e4;
+    display: grid;
+    gap: 4px
+}
+
+html[data-theme=light] .recapl {
+    color: #3a4063
+}

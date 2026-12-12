@@ -18,9 +18,11 @@
             <button data-tab="snip">Snippets</button>
             <button data-tab="rx">Regex</button>
             <button data-tab="tools">Tools</button>
+            <button data-tab="review">Review</button>
             <button data-tab="progress">Progress</button>
         </nav>
-        <div class="hstat">
+        <div class="hstat"><button id="theme" class="pill"
+                aria-label="Switch between dark and light theme">Theme</button>
             <div id="hlv" class="pill lv"></div>
             <div id="hstreak" class="pill"></div>
         </div>
@@ -36,8 +38,24 @@
             <article id="lesson">
                 <img src="logo.svg" alt="CodeForge logo" class="hero" width="72" height="72">
                 <h2>Learn by writing code</h2>
-                <p class="lead">Pick a lesson on the left. JavaScript, Python, SQL, Lua, and HTML/CSS lessons have a
-                    real editor that checks your code. The other tracks teach with an example and a quiz.</p>
+                <p class="lead">Pick a lesson on the left. Every track runs from foundations to advanced. JavaScript,
+                    Python, SQL, Lua, and HTML/CSS lessons have a real editor that checks your code, and the other
+                    tracks teach with examples and multi-question quizzes.</p>
+                <div class="how">
+                    <h3>How every lesson works</h3>
+                    <ol>
+                        <li><b>Introduction and example.</b> One idea at a time, like Exercism concept exercises.</li>
+                        <li><b>Tasks.</b> A checklist of requirements that tick off as your code passes, because the
+                            tests are the requirements.</li>
+                        <li><b>Hints and deep dive.</b> Stuck? Ask for a hint. Want more? Read the deep dive.</li>
+                        <li><b>Review.</b> Key points appear when you finish, like freeCodeCamp review pages.</li>
+                        <li><b>Review cards.</b> Finished lessons become spaced repetition cards: ones you remember
+                            return after longer gaps, missed ones return sooner.</li>
+                        <li><b>Labs.</b> Blank canvas projects close each HTML and CSS section.</li>
+                    </ol>
+                    <p class="mute">The HTML and CSS order (structure, styling, layout, responsive, accessibility)
+                        follows the MDN Learn web development core path.</p>
+                </div>
             </article>
         </section>
 
@@ -102,6 +120,10 @@
                 </div>
             </div>
         </section>
+        <section id="review" class="tab">
+            <div id="rv"></div>
+        </section>
+
         <section id="progress" class="tab">
             <div id="pstats" class="stats"></div>
             <h3>Last 14 days</h3>
@@ -110,6 +132,7 @@
             <div id="badges" class="bgrid"></div>
             <h3>Tracks</h3>
             <div id="pbars"></div>
+            <h3>Reset</h3><button id="reset" class="ghost">Reset progress</button>
         </section>
     </main>
     <script src="script.js"></script>
